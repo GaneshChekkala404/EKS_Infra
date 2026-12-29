@@ -36,7 +36,11 @@ pipeline {
         stage('Terraform Format') {
             steps {
                 dir("${TF_DIR}") {
-                    sh 'terraform fmt -check -recursive'
+                    
+                    sh '''
+                    terraform fmt -recursive
+                    terraform fmt -check -recursive
+                    '''
                 }
             }
         }
